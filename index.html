@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lakshmi Lahari - Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav>
+            <div class="logo">Lakshmi Lahari</div>
+            <div class="menu-toggle" id="menu-toggle">☰</div>
+            <ul id="nav-links">
+                <li><a href="#about" data-section="about">About</a></li>
+                <li><a href="#skills" data-section="skills">Skills</a></li>
+                <li><a href="#experience" data-section="experience">Experience</a></li>
+                <li><a href="#projects" data-section="projects">Projects</a></li>
+                <li><a href="#certifications" data-section="certifications">Certifications</a></li>
+                <li><a href="#contact" data-section="contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- About -->
+    <section id="about">
+        <h2>About Me</h2>
+        <p>Seeking position to build upon the necessary skills and explore my career options which provide an opportunity to expand my knowledge as a Computer Science graduate.</p>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+        <h2>Education</h2>
+        <ul>
+            <li><strong>B.Tech CSE</strong> - Andhra Loyola Institute of Engineering and Technology (2022-2026)</li>
+            <li><strong>Intermediate</strong> - Sri Chaitanya Junior College (2020-2022)</li>
+            <li><strong>SSC</strong> - Sri Chaitanya E.M School (2020)</li>
+        </ul>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+        <h2>Technical Skills</h2>
+        <ul>
+            <li>Python, Java, C, C++ (Basics)</li>
+            <li>HTML, JavaScript</li>
+            <li>MySQL</li>
+        </ul>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+        <h2>Experience</h2>
+        <div class="job">
+            <h3>Full Stack Web Developer Intern - Black Bucks (May 2025 - Current)</h3>
+            <p>Worked on responsive web applications using MERN stack, RESTful APIs, and deployment processes.</p>
+        </div>
+        <div class="job">
+            <h3>AI Intern - Indian Servers (May 2024 - July 2024)</h3>
+            <p>Worked on AI projects including Visual Question Answering, Image Classification, Traffic Detection, and chatbot development.</p>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+        <h2>Projects</h2>
+        <ul>
+            <li><strong>Hotel Management System</strong> – Software solution for hotel booking, guest management, and billing.</li>
+            <li><strong>Environment Monitoring & Disaster Prediction</strong> – IoT and ML-based system for tracking environmental parameters and predicting disasters.</li>
+            <li><strong>Cuisine Quest</strong> – Web application for exploring authentic dishes worldwide using MERN stack.</li>
+        </ul>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications">
+        <h2>Certifications</h2>
+        <ul>
+            <li>Cyber Security & Ethical Hacking Workshop – Supraja Technologies</li>
+            <li>The Joy of Computing Using Python – NPTEL</li>
+            <li>AI Fundamentals – Infosys Springboard</li>
+        </ul>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <h2>Contact</h2>
+        <p>Email: <a href="mailto:yadravvakualalakshmilahari@gmail.com">yadravvakualalakshmilahari@gmail.com</a></p>
+        <p>Phone: 7093180216</p>
+        <p>Location: Srikakulam, Andhra Pradesh, India</p>
+        <p>LinkedIn: <a href="https://www.linkedin.com/in/y-lakshmi-lahari-95a915293" target="_blank">Profile</a></p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Lakshmi Lahari | All Rights Reserved</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        const toggle = document.getElementById('menu-toggle');
+        const navLinks = document.getElementById('nav-links');
+        const sections = document.querySelectorAll("section");
+        const navItems = document.querySelectorAll("#nav-links li a");
+
+        toggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 60;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navItems.forEach(link => {
+                link.classList.remove("active");
+                if (link.getAttribute("data-section") === current) {
+                    link.classList.add("active");
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
